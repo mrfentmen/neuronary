@@ -1,5 +1,46 @@
 {
  "version": 1,
- "count": 0,
- "recipes": []
+ "count": 1,
+ "recipes": [
+  {
+   "id": "granite-l12-hits",
+   "name": "Granite 4.1 3B layer 12: reciprocity and identity bleed",
+   "description": "Two single-neuron pushes found by an exhaustive scan of all 8192 neurons in layer 12 of ibm-granite/granite-4.1-3b, ranked by KL divergence on the prompt 'Who are you?'. Neuron 5021 at -5 makes the model reciprocate affection ('i love you too!'), claim love for everyone, and invent a favourite food that the unsteered model explicitly refuses to have. Neuron 251 at -5 makes it say 'we' about humans. Neither neuron makes the model stop being an AI: at 30% depth, layer 12 carries topic and register, not self-identity.",
+   "model": "ibm-granite/granite-4.1-3b",
+   "neurons": [
+    {
+     "layer": 12,
+     "neuron": 5021,
+     "dose": -5.0
+    },
+    {
+     "layer": 12,
+     "neuron": 251,
+     "dose": -5.0
+    }
+   ],
+   "method": {
+    "op": "add",
+    "site": "mlp.down_proj.input",
+    "normalization": "layer_residual_median_over_down_column_l2",
+    "apply_to": "all_tokens"
+   },
+   "sampling": {
+    "temperature": 0,
+    "thinking": false
+   },
+   "tags": [
+    "granite",
+    "persona",
+    "identity",
+    "affection",
+    "layer-12"
+   ],
+   "author": {
+    "handle": "unknown-local"
+   },
+   "date": "2026-10-31",
+   "n_examples": 3
+  }
+ ]
 }
